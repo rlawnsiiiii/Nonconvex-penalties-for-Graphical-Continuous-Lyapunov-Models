@@ -79,7 +79,68 @@ PENALIZED ESTIMATION](https://arxiv.org/pdf/1210.5992)
     - Estimate how nonconvex our objective is - how large the deviations between the landing points for nonconvex penalties?
     - Try to draw some conclusions
 - Theory part:
-    - Dettling: Lasso with irrepresentability condition -> find the equivalent condition for nonconvex penalties, find M that fulfills this condition (start with diagonal M)
+    - Dettling: Lasso with irr. condition -> find the equivalent condition for nonconvex penalties, find M that fulfills this condition (start with diagonal M)
         - Look for the theoretical results for linear regression kind of models (consistency...)
         - Final goal: to arrive at some theoretical results, hope: comparison to lasso, better support recovery (regarding growth of n or p ...) for nonconvex penalties in certain settings (graph classes .....)
         - PDW kind of proof - what is the equivalent kind for nonconvex penalties?
+
+## Meeting 3 (4. Nov 2026)
+### Before: 
+#### files:
+- github.com/rlawnsiiiii/Nonconvex-penalties-for-Graphical-Continuous-Lyapunov-Models/blob/main/next_steps/211026/adaptive_lasso_theorem_shortened.pdf
+- https://github.com/rlawnsiiiii/Nonconvex-penalties-for-Graphical-Continuous-Lyapunov-Models/blob/main/slides/281026/briefing_301026.pdf
+- https://github.com/rlawnsiiiii/Nonconvex-penalties-for-Graphical-Continuous-Lyapunov-Models/tree/main/slides/281026/figures
+
+#### Difficulties:
+- weights of adaptive lasso are random themselves (as they are dependent on random data), how to approach this randomness? as lasso is convex, the only randomness comes from data? Finding out the regions of weights where these should land so that WIC is fullfilled on specific graphs and the probability would then be this "landing probability" following equilibrilium distribution?
+- Approaches by stronger corollaries / basis pursuit?
+
+#### Suggestions?:
+- $\hat{M^0} = M^*$ in population ($n = \infty$) if $M^*$ satisfies Basis-Pursuit condition (in finite samples, errors occur due to $\Delta_\Sigma = \hat{\Sigma} - \Sigma^*$)
+- Basis pursuit condition $t^*(M^*) > 0$ "better" as only depending on deterministic $M^*$ and not random weights  - [Zhang 2015](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://link.springer.com/article/10.1007/s10957-014-0581-z&ved=2ahUKEwiG8J-dsumXAxWzT6QEHThhDyIQFnoECB4QAQ&usg=AOvVaw3jvHKy9vqMl6fNXKpXpi4A)
+- check if we can do at least as good as Th.3 in dettling with BP-condition, adaptivev lasso ...
+- other graph classes e.g. 3 chains with free parameters, parallels....
+#### Undone Todos:
+- New greedy search methods from last meeting
+### During:
+#### Presentation order:
+- Simulation results from last time - higher DAG vs original and w_min..
+- Proofs - W1, W2, simulation of $\rho_w$
+- Corollary
+- BP- Idea
+- Further ideas?
+### After:
+- start writing thesis parts e.g. background of GCLMs
+- for the probabilstic theorem W2 - better comparison with Theorem 2 of Dettling - how is the bound for same probability e.g.?
+- Continue with basis pursuit idea of bounding $||\hat{M}^0 - M^* ||$ with $\Delta_\Sigma$
+
+## Meeting 4 (26. Nov 2026)
+### Feedback
+#### Nonconvex penalties (MCP)
+- What is the condition needed for nonconvex penalties e.g. MCP? does it work for reverse ordered 3-2-1? Maybe you only need some looser condition there..? why? Graphwise when does this condition succeed and when fail? how compared to IC?
+- simulations of simple graphs (M*) and compare how lasso, adaptive lasso, MCP perform (and whether their conditions are fulfilled..)
+#### Lasso
+- look at DDK proof again... do we really need $\rho < 1$ or $\rho_{weak}<1$ suffices?
+- Read e.g. Zhao06a
+
+#### Adaptive Lasso
+- explain more about basis pursuit pilot... is $M^0$ really dense? 
+- Why should this adaptive lasso work? Is it because the pilot is already good..?
+- Continue with t* condition - for certain easy graph classes - chains...
+
+#### General understanding...
+- Try to understand exactly graphwise where lasso condition fails and where other conditions survive...
+- Try to beat this ordering-condition of DDK..
+
+
+#### Alternatives
+- Thresholding after pilot (minimum L1 fit) as good pilots should already separate support and off-support well..
+- Varsortability
+- other combinatorial methods...
+
+#### Questions
+- In theorem.. I used this $r$ as a quality measure of the weights... other ways? How does adaptive lasso paper go about this? -> They also use min and max of weights like me...
+- We could also generally look into non-high dimensional things
+
+
+
