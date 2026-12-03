@@ -25,7 +25,7 @@ repo/
 │   │                              Schur-based solver        ← no internal deps
 │   ├── data/
 │   │   ├── simulate.py            drift + volatility sampling, one replicate
-│   │   └── examples.py            the fixed 5-node models of Example 2
+│   │   └── examples.py            the fixed 5-node models of Example 2; the small DAGs (SMALL_DAGS)
 │   ├── objective/
 │   │   ├── direct.py              Dettling's loss ½‖R‖²_F, ∇f = 2RΣ, Lipschitz bound,
 │   │   │                          diagonal fit, λ_max, penalised objective
@@ -43,6 +43,7 @@ repo/
 │   │   └── search.py              refit + score of a support, greedy add / delete / reverse search,
 │   │                              scores along a path                       (docs/SEARCH.md)
 │   ├── metrics.py                 Definitions G.4/G.5, ROC/PR curves
+│   ├── conditions.py              rho, rho_weak, t*, and whether a correct MCP/SCAD local minimiser exists
 │   ├── rbridge.py                 subprocess/JSON bridge to R; R stays optional
 │   └── config.py                  S1Config / M0Config — every knob in one place
 │
@@ -56,6 +57,8 @@ repo/
 │   ├── rescore_shard.py           ▶ a finished cell re-selected and re-searched on its stored paths: with the
 │   │                              eBIC penalty (wave 6) or the likelihood refit behind the score (wave 7)
 │   │                              from its stored supports (wave 6) — one cluster shard
+│   ├── run_small_graphs.py        ▶ small DAGs at finite n: lasso, adaptive lasso, MCP, SCAD, random
+│   │                              starts; tables + figures (the pilot's Figures 3, 4) — local
 │   ├── run_search_shard.py        ▶ search from random graphs / from the truth — one cluster shard;
 │   │                              --restarts / --starts and the result of every start (wave 5b)
 │   ├── aggregate_s1.py            shards -> s1_per_dataset / _summary / _curves
